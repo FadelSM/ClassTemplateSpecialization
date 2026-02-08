@@ -5,7 +5,37 @@ enum class Color { red, green, orange };
 
 template <typename T> struct Traits;
 
-// Define specializations for the Traits class template here.
+// Generic template (not used directly)
+template <typename T>
+struct Traits {
+    static const char* name(int) { return "unknown"; }
+};
+
+// Specialization for Color
+template <>
+struct Traits<Color> {
+    static const char* name(int index) {
+        switch(index) {
+            case 0: return "red";
+            case 1: return "green";
+            case 2: return "orange";
+            default: return "unknown";
+        }
+    }
+};
+
+// Specialization for Fruit
+template <>
+struct Traits<Fruit> {
+    static const char* name(int index) {
+        switch(index) {
+            case 0: return "apple";
+            case 1: return "orange";
+            case 2: return "pear";
+            default: return "unknown";
+        }
+    }
+};
 
 
 int main()
